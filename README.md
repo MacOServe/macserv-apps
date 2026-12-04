@@ -2,9 +2,13 @@
 
 App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server admin app. Each profile describes a web app that runs in a container: its image, its port, where it keeps its data, what it needs from the Mac (PostgreSQL, Valkey) and its settings. MacServ does the rest: it downloads the image, makes the app's website (with HTTPS when there's a certificate), creates its database, starts it and keeps an eye on it.
 
+<img src="images/apps.png" alt="MacServ's Apps window, with Check for New Apps and Import docker-compose.yml" width="820">
+
 ## Using them
 
 In MacServ, open **Apps** and click **Check for New Apps**. MacServ downloads this repository's `profiles` folder, checks each profile, and adds the apps to **Available**, marked **Community**.
+
+<img src="images/install.png" alt="Installing an app: its address, and MacServ does the rest" width="420">
 
 - Profiles are only descriptions: they can't run anything on your Mac. Each one is checked before it's used.
 - A community profile never replaces an app MacServ comes with.
