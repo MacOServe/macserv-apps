@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MacOServe/macserv-apps/schema/profile.schema.json",
+  "title": "MacServ app profile",
+  "description": "A container app MacServ can install. See FORMAT.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "summary", "container"],
+  "properties": {
+    "schema": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$",
+            "not": { "enum": ["wordpress", "mediawiki", "forgejo", "sftpgo", "adguard", "jellyfin"] } },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^\\n]*$" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^\\n]*$" },
+    "symbol": { "type": "string", "pattern": "^[a-z0-9.]{1,60}$" },
+    "address_prompt": { "type": "string", "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$" },
+    "needs_https": { "type": "boolean" },
+    "fields": { "type": "array", "uniqueItems": true, "items": { "enum": ["admin_user", "admin_email", "admin_password"] } },
+    "next_steps": { "type": "string", "maxLength": 2000 },
+    "health_path": { "$ref": "#/$defs/urlPath" },
+    "container": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "port"],
+      "properties": {
+        "image": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._/-]{0,200}(:[A-Za-z0-9._-]{1,128})?(@sha256:[a-f0-9]{64})?$" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "memory_mb": { "type": "integer", "minimum": 256, "maximum": 16384 },
+        "cpus": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "volumes": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["name", "path"],
+          "properties": { "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,30}$" }, "path": { "$ref": "#/$defs/containerPath" } } } },
+        "folders": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["name", "path"],
+          "properties": { "name": { "type": "string", "pattern": "^([A-Za-z0-9][A-Za-z0-9 _-]{0,40})?$" }, "path": { "$ref": "#/$defs/containerPath" } } } },
+        "needs": { "type": "array", "uniqueItems": true, "items": { "enum": ["postgresql", "valkey"] } },
+        "postgres_extensions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,62}$" } },
+        "postgres_extension_formula": { "const": "pgvector" },
+        "secrets": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,30}$" } },
+        "shown_secret": { "type": "string" },
+        "setup_only": { "type": "array", "items": { "type": "string" } },
+        "ready": { "type": "object", "additionalProperties": false, "required": ["path", "contains"],
+          "properties": { "path": { "$ref": "#/$defs/urlPath" }, "contains": { "type": "string", "minLength": 1, "maxLength": 200 },
+                          "seconds": { "type": "integer", "minimum": 10, "maximum": 3600 } } },
+        "after_start": { "enum": ["immich"] },
+        "environment": { "type": "object",
+          "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,100}$" },
+          "additionalProperties": { "type": ["string", "number", "boolean"] } }
+      }
+    }
+  },
+  "$defs": {
+    "urlPath": { "type": "string", "maxLength": 300, "pattern": "^/[A-Za-z0-9._~%/?=&:+-]*$" },
+    "containerPath": { "type": "string", "pattern": "^/[^,=\\n]*$" }
+  }
+}

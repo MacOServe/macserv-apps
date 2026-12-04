@@ -1,0 +1,27 @@
+# An example profile, to copy: Miniflux, a feed reader, with its database in this Mac's PostgreSQL.
+# Files in examples/ aren't offered by MacServ; put a finished profile in profiles/.
+schema: 1
+id: miniflux
+name: Miniflux
+summary: "A simple feed reader for news and blogs. Uses PostgreSQL on this Mac."
+symbol: newspaper
+address_prompt: news.example.com
+fields: [admin_user, admin_password]
+next_steps: "Log in with the administrator you chose, then add feeds under Feeds › Add."
+health_path: /healthcheck
+container:
+  image: docker.io/miniflux/miniflux:latest
+  port: 8080
+  memory_mb: 512
+  cpus: 1
+  needs: [postgresql]
+  # Only needed the first time: MacServ removes them once the app is ready.
+  setup_only: [CREATE_ADMIN, ADMIN_USERNAME, ADMIN_PASSWORD]
+  ready: { path: /healthcheck, contains: OK, seconds: 300 }
+  environment:
+    DATABASE_URL: "{{postgres.url}}?sslmode=disable"
+    RUN_MIGRATIONS: "1"
+    BASE_URL: "{{site.url}}"
+    CREATE_ADMIN: "1"
+    ADMIN_USERNAME: "{{admin.user}}"
+    ADMIN_PASSWORD: "{{admin.password}}"
