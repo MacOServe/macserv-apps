@@ -13,6 +13,8 @@
 - **Random secrets** through `secrets` and `{{secret.NAME}}`, never fixed values.
 - **First-run-only settings** (such as an administrator's password) in `setup_only`, so they aren't kept in the container afterwards.
 - **A `ready` check**, if the app takes a while to set itself up on its first start.
+- **Its public address**, if it needs one. Many apps refuse requests, or make broken links, when they arrive through a website at an address they weren't told about (errors such as "Origin invalid" or "CSRF verification failed"). Set the app's own setting for this (often called something like `APP_URL`, `BASE_URL` or `TRUSTED_ORIGINS`) to `{{site.url}}` or `{{site.domain}}`.
+- **Only settings a profile has.** A profile can't give a container a different command, user, extra `/etc/hosts` entries, extra privileges or devices. Pick an image that works without them; the import window lists any it found in a compose file.
 - **Clear `next_steps`:** what to do once it's installed, in a sentence or two.
 
 The id must be new: not one of the apps MacServ comes with (Nextcloud, Vaultwarden, Uptime Kuma, Paperless-ngx, Docmost, OpenProject, ONLYOFFICE, Immich) or builds in (WordPress, MediaWiki, Forgejo, SFTPGo, AdGuard Home, Jellyfin).
