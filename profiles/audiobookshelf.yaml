@@ -1,0 +1,23 @@
+# Audiobookshelf: audiobooks and podcasts, streamed to its phone apps and the web. Its settings and
+# database are in volumes; the books and podcasts can be folders you already have.
+schema: 1
+id: audiobookshelf
+name: Audiobookshelf
+summary: "Audiobooks and podcasts, streamed to its phone apps and browsers, with your place kept across devices."
+symbol: headphones
+address_prompt: books.example.com
+next_steps: "Open the site and create the root (administrator) account straight away: the first visitor sets it. Then add a library: choose Audiobooks and the folder /audiobooks, or Podcasts and /podcasts."
+health_path: /healthcheck
+container:
+  image: ghcr.io/advplyr/audiobookshelf:latest
+  port: 80
+  memory_mb: 1024
+  cpus: 2
+  volumes:
+    - { name: config, path: /config }
+    - { name: metadata, path: /metadata }
+  folders:
+    - { name: audiobooks, path: /audiobooks, choose: Audiobooks }
+    - { name: podcasts, path: /podcasts, choose: Podcasts }
+  environment:
+    TZ: "{{mac.timezone}}"

@@ -53,6 +53,17 @@ def problems(path, schema, seen):
             found.append(f"“{p}” isn't a clean path in the container")
     if len(paths) != len(set(paths)):
         found.append("a container path is used twice")
+    for folder in c.get("folders", []):
+        if "choose" in folder and not folder["name"]:
+            found.append("a folder you can choose needs a name, not \"\"")
+        if folder.get("read_only") and "choose" not in folder:
+            found.append(f"read_only is for folders you choose ({folder['name']})")
+    if "log_value" in c:
+        try:
+            if re.compile(c["log_value"]["pattern"]).groups < 1:
+                found.append("log_value.pattern needs a group for the value, such as \"password: (\\S+)\"")
+        except re.error as error:
+            found.append(f"log_value.pattern isn't a regular expression: {error}")
     if c.get("postgres_extensions") and "postgresql" not in needs:
         found.append("postgres_extensions needs postgresql in needs")
     if "shown_secret" in c and c["shown_secret"] not in secrets:

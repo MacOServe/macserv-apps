@@ -10,6 +10,7 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 
 | App | What it is |
 |---|---|
+| [Audiobookshelf](profiles/audiobookshelf.yaml) | Audiobooks and podcasts, streamed to its phone apps and browsers. Can use folders you already have. |
 | [BentoPDF](profiles/bentopdf.yaml) | PDF tools that run in the browser: merge, split, compress, convert, sign. |
 | [An Otter Wiki](profiles/otterwiki.yaml) | A simple Markdown wiki, with every page's history in Git. |
 | [Beszel](profiles/beszel.yaml) | Light server monitoring with history and alerts (servers run its agent). |
