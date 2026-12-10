@@ -6,6 +6,8 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 
 ## Apps
 
+### Community apps (in this repository)
+
 | App | What it is |
 |---|---|
 | [BentoPDF](profiles/bentopdf.yaml) | PDF tools that run in the browser: merge, split, compress, convert, sign. |
@@ -15,6 +17,27 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 | [FreshRSS](profiles/freshrss.yaml) | A feed reader, with phone apps through its API. Uses PostgreSQL. |
 | [Kanboard](profiles/kanboard.yaml) | Kanban boards for projects and to-do lists. Uses PostgreSQL. |
 | [Termix](profiles/termix.yaml) | SSH terminals, file transfer and remote desktop in the browser. |
+
+### Apps that come with MacServ
+
+These are built in, so they don't need a profile from here (and a profile here can't replace them). The ones in containers are profiles too, in MacServ's [Profiles folder](https://github.com/MacOServe/macserv/tree/main/Profiles): good examples to copy.
+
+| App | What it is | How it runs |
+|---|---|---|
+| WordPress | Websites and blogs. | On this Mac's PHP and MariaDB |
+| MediaWiki | The wiki that runs Wikipedia. | On this Mac's PHP and MariaDB |
+| [Nextcloud](https://github.com/MacOServe/macserv/blob/main/Profiles/nextcloud.yaml) | Files, calendars and contacts. | Container |
+| [Vaultwarden](https://github.com/MacOServe/macserv/blob/main/Profiles/vaultwarden.yaml) | Passwords, with the Bitwarden apps. | Container |
+| [Uptime Kuma](https://github.com/MacOServe/macserv/blob/main/Profiles/uptimekuma.yaml) | Checks your sites and services are up. | Container |
+| [Paperless-ngx](https://github.com/MacOServe/macserv/blob/main/Profiles/paperless.yaml) | Scanned documents, searchable. | Container |
+| [Docmost](https://github.com/MacOServe/macserv/blob/main/Profiles/docmost.yaml) | A wiki and documentation. | Container |
+| [Immich](https://github.com/MacOServe/macserv/blob/main/Profiles/immich.yaml) | Photos and videos from your phones. | Container |
+| [OpenProject](https://github.com/MacOServe/macserv/blob/main/Profiles/openproject.yaml) | Project management. | Container |
+| [ONLYOFFICE Docs](https://github.com/MacOServe/macserv/blob/main/Profiles/onlyoffice.yaml) | Office editing for Nextcloud. | Container |
+| Forgejo | Git hosting. | Homebrew service |
+| SFTPGo | File transfer: SFTP, FTP and the web. | Homebrew service |
+| AdGuard Home | Ad blocking for your whole network. | On this Mac |
+| Jellyfin | Films, TV and music streaming. | Mac app |
 
 ## Using them
 
