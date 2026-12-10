@@ -2,6 +2,7 @@
 # e-reader. Its settings are in a volume; the library is a folder you already have.
 schema: 1
 id: calibreweb
+version: 1
 name: Calibre-Web
 summary: "Read, browse and download the books in your Calibre library from any browser or e-reader, and send them to Kindle or Kobo."
 symbol: books.vertical

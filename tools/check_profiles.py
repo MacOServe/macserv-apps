@@ -20,7 +20,10 @@ FIXED = {
     "valkey.url", "valkey.host", "valkey.port", "valkey.password", "valkey.database", "mac.host", "mac.timezone",
 }
 # Apps MacServ comes with: a profile here can't replace them, so it would never be used.
-INCLUDED = {"nextcloud", "vaultwarden", "uptimekuma", "paperless", "docmost", "openproject", "onlyoffice", "immich"}
+# Apps MacServ comes with a profile for: a profile here with the same id replaces MacServ's when
+# its version is higher. Only these may use after_start, and only the step MacServ's own has.
+INCLUDED = {"nextcloud", "vaultwarden", "paperless", "docmost", "immich"}
+AFTER_START = {"immich": "immich"}
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z0-9_.]+)\s*\}\}")
 
 
@@ -41,8 +44,10 @@ def problems(path, schema, seen):
     if path.startswith("profiles/") or "/profiles/" in path:
         if os.path.basename(path) != f"{app_id}.yaml":
             found.append(f"should be named {app_id}.yaml, after its id")
-        if app_id in INCLUDED:
-            found.append(f"MacServ already comes with “{app_id}”, so this profile would never be used")
+        if "version" not in profile:
+            found.append("needs a version (1 for a new profile; add 1 with each change)")
+        if c.get("after_start") is not None and AFTER_START.get(app_id) != c.get("after_start"):
+            found.append("after_start is only for MacServ's own apps, with the step MacServ's own profile has")
         if app_id in seen:
             found.append(f"“{app_id}” is also the id of {seen[app_id]}")
         seen[app_id] = path

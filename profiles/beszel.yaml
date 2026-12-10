@@ -1,6 +1,7 @@
 # Beszel's hub: dashboards and alerts for servers that run its small agent.
 schema: 1
 id: beszel
+version: 1
 name: Beszel
 summary: "Light server monitoring: CPU, memory, disk, network and container use over time, with alerts. Each server runs Beszel's small agent."
 symbol: chart.xyaxis.line

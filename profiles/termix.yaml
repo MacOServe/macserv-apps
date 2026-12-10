@@ -2,6 +2,7 @@
 # for other machines, so it requires HTTPS.
 schema: 1
 id: termix
+version: 1
 name: Termix
 summary: "SSH terminals, file transfer, tunnels and remote desktop for your servers, in the browser."
 symbol: terminal

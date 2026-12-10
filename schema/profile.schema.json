@@ -256,6 +256,12 @@
           }
         }
       }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "description": "Goes up by one with each change. For an app MacServ comes with, MacServ uses this profile instead of its own when this version is higher."
     }
   },
   "$defs": {

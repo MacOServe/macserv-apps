@@ -6,7 +6,7 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 
 ## Apps
 
-### Community apps (in this repository)
+### Community apps
 
 | App | What it is |
 |---|---|
@@ -18,25 +18,25 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 | [Euro-Office Docs](profiles/eurooffice.yaml) | Document editing for Nextcloud and others: a European fork of ONLYOFFICE. |
 | [FreshRSS](profiles/freshrss.yaml) | A feed reader, with phone apps through its API. Uses PostgreSQL. |
 | [Kanboard](profiles/kanboard.yaml) | Kanban boards for projects and to-do lists. Uses PostgreSQL. |
+| [ONLYOFFICE Docs](profiles/onlyoffice.yaml) | Document editing for Nextcloud and others. |
+| [OpenProject](profiles/openproject.yaml) | Project management: work packages, Gantt charts, boards and time tracking. Uses PostgreSQL. |
 | [qBittorrent](profiles/qbittorrent.yaml) | A BitTorrent client in the browser, saving to a folder you choose. Shows its first password after installing. |
 | [Termix](profiles/termix.yaml) | SSH terminals, file transfer and remote desktop in the browser. |
+| [Uptime Kuma](profiles/uptimekuma.yaml) | Checks your websites and services are up, and tells you when they aren't. |
 
 ### Apps that come with MacServ
 
-These are built in, so they don't need a profile from here (and a profile here can't replace them). The ones in containers are profiles too, in MacServ's [Profiles folder](https://github.com/MacOServe/macserv/tree/main/Profiles): good examples to copy.
+These are built in. The five that run in containers come with MacServ as profiles, so they work without downloading anything, and their profiles are here too: when one here has a higher `version` than MacServ's copy, MacServ uses it (marked **Updated**), so fixes reach people without a new MacServ.
 
 | App | What it is | How it runs |
 |---|---|---|
 | WordPress | Websites and blogs. | On this Mac's PHP and MariaDB |
 | MediaWiki | The wiki that runs Wikipedia. | On this Mac's PHP and MariaDB |
-| [Nextcloud](https://github.com/MacOServe/macserv/blob/main/Profiles/nextcloud.yaml) | Files, calendars and contacts. | Container |
-| [Vaultwarden](https://github.com/MacOServe/macserv/blob/main/Profiles/vaultwarden.yaml) | Passwords, with the Bitwarden apps. | Container |
-| [Uptime Kuma](https://github.com/MacOServe/macserv/blob/main/Profiles/uptimekuma.yaml) | Checks your sites and services are up. | Container |
-| [Paperless-ngx](https://github.com/MacOServe/macserv/blob/main/Profiles/paperless.yaml) | Scanned documents, searchable. | Container |
-| [Docmost](https://github.com/MacOServe/macserv/blob/main/Profiles/docmost.yaml) | A wiki and documentation. | Container |
-| [Immich](https://github.com/MacOServe/macserv/blob/main/Profiles/immich.yaml) | Photos and videos from your phones. | Container |
-| [OpenProject](https://github.com/MacOServe/macserv/blob/main/Profiles/openproject.yaml) | Project management. | Container |
-| [ONLYOFFICE Docs](https://github.com/MacOServe/macserv/blob/main/Profiles/onlyoffice.yaml) | Office editing for Nextcloud. | Container |
+| [Nextcloud](profiles/nextcloud.yaml) | Files, calendars and contacts. | Container |
+| [Vaultwarden](profiles/vaultwarden.yaml) | Passwords, with the Bitwarden apps. | Container |
+| [Paperless-ngx](profiles/paperless.yaml) | Scanned documents, searchable. | Container |
+| [Docmost](profiles/docmost.yaml) | A wiki and documentation. | Container |
+| [Immich](profiles/immich.yaml) | Photos and videos from your phones. | Container |
 | Forgejo | Git hosting. | Homebrew service |
 | SFTPGo | File transfer: SFTP, FTP and the web. | Homebrew service |
 | AdGuard Home | Ad blocking for your whole network. | On this Mac |
@@ -49,7 +49,7 @@ In MacServ, open **Apps** and click **Check for New Apps**. MacServ downloads th
 <img src="images/install.png" alt="Installing an app: its address, and MacServ does the rest" width="420">
 
 - Profiles are only descriptions: they can't run anything on your Mac. Each one is checked before it's used.
-- A community profile never replaces an app MacServ comes with.
+- A profile here replaces MacServ's own copy of an app only when its `version` is higher; MacServ's copy is the fallback.
 - Your own profiles (made with **Import docker-compose.yml…**, or written by hand in `~/Library/Application Support/MacServ/Profiles`) win over both.
 
 ## Adding an app

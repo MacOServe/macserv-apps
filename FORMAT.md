@@ -25,6 +25,7 @@ container:
 |---|---|---|
 | `schema` | required | `1`. |
 | `id` | required | The app's id. Also its file name in `profiles/` (`miniflux.yaml`). |
+| `version` | required here | `1` for a new profile; add 1 with every change. MacServ comes with its own copies of some apps' profiles (Docmost, Immich, Nextcloud, Paperless-ngx, Vaultwarden), which are also here: MacServ uses the copy here when its version is higher than the one it came with, so fixes reach people without a new MacServ. Needs MacServ 0.9.0 beta 6 or later. |
 | `name`, `summary` | required | Shown in **Apps**. |
 | `symbol` | optional | An [SF Symbol](https://developer.apple.com/sf-symbols/) name for its card. |
 | `address_prompt` | optional | The example address in the installer (default `<id>.example.com`). |
@@ -53,7 +54,7 @@ container:
 | `shown_secret` | optional | One of `secrets` to show once after installing (for example, a key another app needs). |
 | `setup_only` | optional | Environment variables only for the first start. Once the app is ready, MacServ recreates the container without them. |
 | `ready` | optional | `{ path: /status, contains: "installed", seconds: 600 }`. MacServ waits until the page contains the text (up to `seconds`, 10–3600, default 300) before it finishes. |
-| `after_start` | optional | A step built into MacServ, run after the first start. Only `immich` exists. |
+| `after_start` | optional | A step built into MacServ, run after the first start. Only `immich` exists, and only Immich's profile may use it. |
 | `log_value` | optional | `{ label: Temporary password, pattern: "temporary password[^:]*: (\\S+)", seconds: 60 }`: after the first start, MacServ looks in the app's log for the pattern (a regular expression; its first group is the value) for up to `seconds` (5–600, default 60) and shows the value once, labelled. For apps that make up a first password and only print it. Needs MacServ 0.9.0 beta 6 or later. |
 | `environment` | optional | The container's environment. Values can use placeholders (below). One line each. |
 

@@ -2,6 +2,7 @@
 # which connect with its secret. Community builds: the project is new.
 schema: 1
 id: eurooffice
+version: 1
 name: Euro-Office Docs
 summary: "Edit documents, spreadsheets and presentations in Nextcloud and other apps, with a European fork of ONLYOFFICE. Needs 4 GB of memory."
 symbol: doc.richtext.fill

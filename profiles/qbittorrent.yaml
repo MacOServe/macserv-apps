@@ -3,6 +3,7 @@
 # for some torrents).
 schema: 1
 id: qbittorrent
+version: 1
 name: qBittorrent
 summary: "A BitTorrent client you use from the browser, saving downloads to a folder on this Mac."
 symbol: arrow.down.circle

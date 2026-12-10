@@ -2,6 +2,7 @@
 # nightly database backups.
 schema: 1
 id: kanboard
+version: 1
 name: Kanboard
 summary: "Kanban boards for projects and to-do lists: simple, quick and without clutter. Uses PostgreSQL on this Mac."
 symbol: rectangle.split.3x1

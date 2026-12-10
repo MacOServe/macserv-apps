@@ -3,7 +3,7 @@
 1. **Write the profile.** Start from MacServ's **Import docker-compose.yml…**, or copy [examples/miniflux.yaml](examples/miniflux.yaml). [FORMAT.md](FORMAT.md) has every setting.
 2. **Test it in MacServ.** Put it in `~/Library/Application Support/MacServ/Profiles/` (or save it from the import window) and install the app from **Apps**. Check that it starts, that its first steps work, and that it comes back after **Manage › Restart** and **Update…**.
 3. **Check it:** `python3 tools/check_profiles.py profiles/yourapp.yaml`.
-4. **Send a pull request** adding `profiles/<id>.yaml`. Say which MacServ version and Mac you tested on, and anything people should know.
+4. **Send a pull request** adding `profiles/<id>.yaml` with `version: 1`, or changing one and adding 1 to its `version`. Say which MacServ version and Mac you tested on, and anything people should know.
 
 ## What makes a good profile
 

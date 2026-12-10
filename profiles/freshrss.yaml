@@ -1,6 +1,7 @@
 # FreshRSS: a feed reader. Its data is in this Mac's PostgreSQL; it refreshes feeds twice an hour.
 schema: 1
 id: freshrss
+version: 1
 name: FreshRSS
 summary: "A feed reader for news, blogs and podcasts, with apps on phones through its API. Uses PostgreSQL on this Mac."
 symbol: dot.radiowaves.up.forward

@@ -2,6 +2,7 @@
 # Files in examples/ aren't offered by MacServ; put a finished profile in profiles/.
 schema: 1
 id: miniflux
+version: 1                       # add 1 with each change
 name: Miniflux
 summary: "A simple feed reader for news and blogs. Uses PostgreSQL on this Mac."
 symbol: newspaper
