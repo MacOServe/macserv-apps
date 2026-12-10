@@ -1,0 +1,26 @@
+# Calibre-Web: browse, read and download the books in a Calibre library, from any browser or
+# e-reader. Its settings are in a volume; the library is a folder you already have.
+schema: 1
+id: calibreweb
+name: Calibre-Web
+summary: "Read, browse and download the books in your Calibre library from any browser or e-reader, and send them to Kindle or Kobo."
+symbol: books.vertical
+address_prompt: library.example.com
+next_steps: "Open the site and log in as admin with the password admin123, then change that password at once (admin › Edit User): until you do, anyone who can reach the site can log in. When it asks for the library's location, enter /books."
+health_path: /login
+container:
+  image: docker.io/linuxserver/calibre-web:latest
+  port: 8083
+  memory_mb: 1024
+  cpus: 2
+  volumes:
+    - { name: config, path: /config }
+  folders:
+    # A Calibre library: the folder with metadata.db in it (Calibre › Preferences › Library location).
+    - { name: books, path: /books, choose: Calibre library }
+  environment:
+    TZ: "{{mac.timezone}}"
+    # Runs the app as root inside its container, so it can write to your library on this Mac
+    # (the Mac sees the changes as yours).
+    PUID: "0"
+    PGID: "0"

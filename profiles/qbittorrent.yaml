@@ -1,0 +1,29 @@
+# qBittorrent: a BitTorrent client run from the browser. Its settings are in a volume; downloads
+# go to a folder you can choose. No incoming port is opened, so it can only connect out (slower
+# for some torrents).
+schema: 1
+id: qbittorrent
+name: qBittorrent
+summary: "A BitTorrent client you use from the browser, saving downloads to a folder on this Mac."
+symbol: arrow.down.circle
+address_prompt: torrents.example.com
+next_steps: "Log in as admin with the temporary password shown here, then set your own straight away in Tools › Options › Web UI › Authentication: until you do, it makes a new one each time it starts (written in Containers › qbittorrent › Logs). Downloads go to /downloads."
+health_path: /
+container:
+  image: docker.io/linuxserver/qbittorrent:latest
+  port: 8080
+  memory_mb: 1024
+  cpus: 2
+  volumes:
+    - { name: config, path: /config }
+  folders:
+    - { name: downloads, path: /downloads, choose: Downloads }
+  # qBittorrent makes up the administrator's first password and only prints it in its log.
+  log_value: { label: "Temporary password (user admin)", pattern: "temporary password is provided for this session: (\\S+)", seconds: 90 }
+  environment:
+    TZ: "{{mac.timezone}}"
+    WEBUI_PORT: "8080"
+    # Runs the app as root inside its container, so it can write to the folder you chose on
+    # this Mac (the Mac sees the files as yours).
+    PUID: "0"
+    PGID: "0"
