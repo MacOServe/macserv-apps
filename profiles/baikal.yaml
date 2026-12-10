@@ -1,0 +1,25 @@
+# Baïkal: a CalDAV and CardDAV server for calendars and contacts, with a web admin page for
+# its accounts. bfren's image is kept up to date with Baïkal's releases (the older ckulka image
+# stopped at 0.10.1, without later security fixes). Its start-up changes the owner of /config
+# and /data, which folders on the Mac don't allow, so both are container volumes. Baïkal keeps
+# everything in SQLite under /data; its database settings can only be entered in its installer.
+schema: 1
+id: baikal
+version: 1
+name: Baïkal
+summary: "Calendars and contacts for Apple devices, Android (DAVx⁵) and Thunderbird, with a web page to manage accounts."
+symbol: calendar
+address_prompt: dav.example.com
+next_steps: "Open the site straight away and finish Baïkal's installer: choose the time zone and an admin password, then keep SQLite as the database. Until you do, anyone who can reach the site can set that password. Then add a user for each person in Users and resources. On their devices, add a CalDAV and a CardDAV account with the site's address and their Baïkal user name and password."
+health_path: /
+container:
+  image: docker.io/bfren/baikal:php8.4
+  port: 80
+  memory_mb: 256
+  cpus: 1
+  volumes:
+    - { name: config, path: /config }
+    - { name: data, path: /data }
+  ready: { path: /admin/install/, contains: admin_passwordhash, seconds: 300 }
+  environment:
+    TZ: "{{mac.timezone}}"

@@ -12,6 +12,7 @@ Every app MacServ can install, in one list. **Community** apps come from this re
 |---|---|---|---|
 | AdGuard Home | Ad blocking for your whole network. | Comes with MacServ | On this Mac |
 | [Audiobookshelf](profiles/audiobookshelf.yaml) | Audiobooks and podcasts, streamed to its phone apps and browsers. Can use folders you already have. | Community | Container |
+| [Baïkal](profiles/baikal.yaml) | Calendars and contacts (CalDAV and CardDAV) for phones, Macs and Thunderbird, with a web page for accounts. | Community | Container |
 | [BentoPDF](profiles/bentopdf.yaml) | PDF tools that run in the browser: merge, split, compress, convert, sign. | Community | Container |
 | [Beszel](profiles/beszel.yaml) | Light server monitoring with history and alerts (servers run its agent). | Community | Container |
 | [Calibre-Web](profiles/calibreweb.yaml) | Read, browse and download the books in your Calibre library. Uses your existing library folder. | Community | Container |
