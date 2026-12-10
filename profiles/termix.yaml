@@ -1,0 +1,20 @@
+# Termix: SSH terminals, file transfer and remote desktop in the browser. It holds login details
+# for other machines, so it requires HTTPS.
+schema: 1
+id: termix
+name: Termix
+summary: "SSH terminals, file transfer, tunnels and remote desktop for your servers, in the browser."
+symbol: terminal
+address_prompt: ssh.example.com
+needs_https: true
+next_steps: "Open the site and create your account straight away: the first one becomes the administrator. Then turn off new sign-ups in Admin settings, and add your hosts. It holds keys and passwords for other machines, so consider putting it behind Sign-in too. Its Usage Statistics plugin sends an anonymous daily report; remove it under Plugins if you'd rather not."
+health_path: /
+container:
+  image: ghcr.io/termix-ssh/termix:latest
+  port: 8080
+  memory_mb: 1024
+  cpus: 2
+  volumes:
+    - { name: data, path: /app/data }
+  environment:
+    PORT: "8080"

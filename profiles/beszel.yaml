@@ -1,0 +1,18 @@
+# Beszel's hub: dashboards and alerts for servers that run its small agent.
+schema: 1
+id: beszel
+name: Beszel
+summary: "Light server monitoring: CPU, memory, disk, network and container use over time, with alerts. Each server runs Beszel's small agent."
+symbol: chart.xyaxis.line
+address_prompt: monitor.example.com
+next_steps: "Open the site and create the administrator account straight away (the first visitor sets it). Then click Add System for each server to watch: it shows the command or compose file that installs the agent there."
+health_path: /api/health
+container:
+  image: docker.io/henrygd/beszel:latest
+  port: 8090
+  memory_mb: 256
+  cpus: 1
+  volumes:
+    - { name: data, path: /beszel_data }
+  environment:
+    APP_URL: "{{site.url}}"

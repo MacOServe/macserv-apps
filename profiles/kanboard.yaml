@@ -1,0 +1,22 @@
+# Kanboard: a Kanban project board. Its data is in this Mac's PostgreSQL, so it's in the
+# nightly database backups.
+schema: 1
+id: kanboard
+name: Kanboard
+summary: "Kanban boards for projects and to-do lists: simple, quick and without clutter. Uses PostgreSQL on this Mac."
+symbol: rectangle.split.3x1
+address_prompt: tasks.example.com
+next_steps: "Open the site straight away and log in as admin with the password admin, then change that password at once (admin menu › My profile › Change password): until you do, anyone who can reach the site can log in."
+health_path: /healthcheck.php
+container:
+  image: docker.io/kanboard/kanboard:latest
+  port: 80
+  memory_mb: 512
+  cpus: 1
+  needs: [postgresql]
+  volumes:
+    - { name: data, path: /var/www/app/data }
+    - { name: plugins, path: /var/www/app/plugins }
+  environment:
+    DATABASE_URL: "postgres://{{postgres.user}}:{{postgres.password}}@{{postgres.host}}:{{postgres.port}}/{{postgres.database}}"
+    PLUGIN_INSTALLER: "false"

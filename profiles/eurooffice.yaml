@@ -1,0 +1,27 @@
+# Euro-Office Docs: a European fork of ONLYOFFICE Docs, for editing in Nextcloud and others,
+# which connect with its secret. Community builds: the project is new.
+schema: 1
+id: eurooffice
+name: Euro-Office Docs
+summary: "Edit documents, spreadsheets and presentations in Nextcloud and other apps, with a European fork of ONLYOFFICE. Needs 4 GB of memory."
+symbol: doc.richtext.fill
+address_prompt: office.example.com
+needs_https: true
+next_steps: "In Nextcloud, install the Euro-Office integration app (Apps › Office & text), then in its settings enter this site's address and the secret shown here. It's also in Containers › Environment as JWT_SECRET. Euro-Office is a young project: its own builds are for testing."
+health_path: /healthcheck
+container:
+  image: ghcr.io/euro-office/documentserver:latest
+  port: 80
+  memory_mb: 4096
+  cpus: 4
+  volumes:
+    - { name: data, path: /var/www/euro-office/Data }
+    - { name: lib, path: /var/lib/euro-office/documentserver }
+  secrets: [jwt]
+  shown_secret: jwt
+  ready: { path: /healthcheck, contains: "true", seconds: 600 }
+  environment:
+    JWT_ENABLED: "true"
+    JWT_SECRET: "{{secret.jwt}}"
+    # Nextcloud on this Mac or the local network has a private address.
+    ALLOW_PRIVATE_IP_ADDRESS: "true"

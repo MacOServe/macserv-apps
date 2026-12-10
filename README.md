@@ -9,6 +9,12 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 | App | What it is |
 |---|---|
 | [BentoPDF](profiles/bentopdf.yaml) | PDF tools that run in the browser: merge, split, compress, convert, sign. |
+| [An Otter Wiki](profiles/otterwiki.yaml) | A simple Markdown wiki, with every page's history in Git. |
+| [Beszel](profiles/beszel.yaml) | Light server monitoring with history and alerts (servers run its agent). |
+| [Euro-Office Docs](profiles/eurooffice.yaml) | Document editing for Nextcloud and others: a European fork of ONLYOFFICE. |
+| [FreshRSS](profiles/freshrss.yaml) | A feed reader, with phone apps through its API. Uses PostgreSQL. |
+| [Kanboard](profiles/kanboard.yaml) | Kanban boards for projects and to-do lists. Uses PostgreSQL. |
+| [Termix](profiles/termix.yaml) | SSH terminals, file transfer and remote desktop in the browser. |
 
 ## Using them
 

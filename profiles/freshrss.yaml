@@ -1,0 +1,28 @@
+# FreshRSS: a feed reader. Its data is in this Mac's PostgreSQL; it refreshes feeds twice an hour.
+schema: 1
+id: freshrss
+name: FreshRSS
+summary: "A feed reader for news, blogs and podcasts, with apps on phones through its API. Uses PostgreSQL on this Mac."
+symbol: dot.radiowaves.up.forward
+address_prompt: rss.example.com
+fields: [admin_user, admin_email, admin_password]
+next_steps: "Log in with the administrator you chose, then add feeds with the + button. To use a phone app, set an API password in Settings › Profile."
+health_path: /i/
+container:
+  image: docker.io/freshrss/freshrss:latest
+  port: 80
+  memory_mb: 512
+  cpus: 1
+  needs: [postgresql]
+  volumes:
+    - { name: data, path: /var/www/FreshRSS/data }
+    - { name: extensions, path: /var/www/FreshRSS/extensions }
+  # Only read on the very first start; MacServ removes them (and the password) once it's ready.
+  setup_only: [FRESHRSS_INSTALL, FRESHRSS_USER]
+  ready: { path: /i/, contains: FreshRSS, seconds: 300 }
+  environment:
+    TZ: "{{mac.timezone}}"
+    CRON_MIN: "3,33"
+    TRUSTED_PROXY: "{{mac.host}}/32"
+    FRESHRSS_INSTALL: "--api-enabled --base-url {{site.url}} --db-type pgsql --db-host {{postgres.host}}:{{postgres.port}} --db-base {{postgres.database}} --db-user {{postgres.user}} --db-password {{postgres.password}} --default-user {{admin.user}} --language en"
+    FRESHRSS_USER: "--user {{admin.user}} --password {{admin.password}} --email {{admin.email}} --language en"

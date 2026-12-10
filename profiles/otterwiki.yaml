@@ -1,0 +1,20 @@
+# An Otter Wiki: a simple Markdown wiki that keeps its pages in a Git repository.
+schema: 1
+id: otterwiki
+name: An Otter Wiki
+summary: "A simple, fast wiki written in Markdown, with every page's history kept in Git."
+symbol: book.pages
+address_prompt: wiki.example.com
+next_steps: "Open the site and click Register straight away: the first account becomes the administrator. Then, in Settings › Permissions and Registration, choose who can read, edit and register."
+health_path: /-/healthz
+container:
+  image: docker.io/redimp/otterwiki:2
+  port: 80
+  memory_mb: 512
+  cpus: 1
+  volumes:
+    - { name: data, path: /app-data }
+  secrets: [session]
+  environment:
+    SECRET_KEY: "{{secret.session}}"
+    SERVER_NAME: "{{site.domain}}"
