@@ -1,0 +1,15 @@
+# BentoPDF: PDF tools that run entirely in the browser. The server only hands out the page,
+# so files people work on never leave their own computer, and there's nothing to store.
+schema: 1
+id: bentopdf
+name: BentoPDF
+summary: "PDF tools in the browser: merge, split, compress, convert, sign and more. Files never leave the computer they're opened on."
+symbol: doc.richtext
+address_prompt: pdf.example.com
+next_steps: "Open the site and pick a tool. There's nothing to set up and no accounts: files are processed in the browser, not on this Mac."
+health_path: /
+container:
+  image: docker.io/bentopdf/bentopdf:latest
+  port: 8080
+  memory_mb: 256
+  cpus: 1

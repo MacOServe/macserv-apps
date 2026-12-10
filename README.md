@@ -4,6 +4,12 @@ App profiles for [MacServ](https://github.com/MacOServe/macserv), the Mac server
 
 <img src="images/apps.png" alt="MacServ's Apps window, with Check for New Apps and Import docker-compose.yml" width="820">
 
+## Apps
+
+| App | What it is |
+|---|---|
+| [BentoPDF](profiles/bentopdf.yaml) | PDF tools that run in the browser: merge, split, compress, convert, sign. |
+
 ## Using them
 
 In MacServ, open **Apps** and click **Check for New Apps**. MacServ downloads this repository's `profiles` folder, checks each profile, and adds the apps to **Available**, marked **Community**.
